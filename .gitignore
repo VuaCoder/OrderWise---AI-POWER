@@ -33,3 +33,7 @@ coverage/
 .DS_Store
 Thumbs.db
 
+# Internal documentation (company-only)
+docs/
+
+

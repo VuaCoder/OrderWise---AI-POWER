@@ -1,0 +1,38 @@
+{
+  "name": "@orderwise/api",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "nest start --watch",
+    "build": "nest build",
+    "start": "node dist/main",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prisma:generate": "prisma generate"
+  },
+  "dependencies": {
+    "@nestjs/bullmq": "^11.0.1",
+    "@nestjs/common": "^11.0.10",
+    "@nestjs/config": "^4.0.2",
+    "@nestjs/core": "^11.0.10",
+    "@nestjs/platform-express": "^11.0.10",
+    "@nestjs/platform-socket.io": "^11.0.10",
+    "@nestjs/websockets": "^11.0.10",
+    "@orderwise/shared": "workspace:*",
+    "@prisma/client": "^6.4.1",
+    "bullmq": "^5.41.0",
+    "ioredis": "^5.5.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^11.0.5",
+    "@nestjs/schematics": "^11.0.2",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.13.10",
+    "prisma": "^6.4.1",
+    "typescript": "^5.8.2"
+  }
+}
+

@@ -1,54 +1,65 @@
-# Orderwise — AI-Powered Omnichannel Sales & Inventory Assistant
+# Orderwise — AI-Powered Omnichannel Sales & Order Operations SaaS
 
-**Orderwise** is a unified web platform built for small retail shops and micro-businesses to centralize customer conversations, automate product consultation, draft validated orders, and synchronize real-time inventory across multiple messaging channels.
+Orderwise is a multi-tenant B2B SaaS platform designed for small retail enterprises and established household businesses (SMEs) with steady daily inbound customer message volume. Customers interact naturally on **Facebook Messenger, Zalo OA, or an embedded Web Chat Widget** without installing or logging into any new app, while business owners and staff operate inside a unified **Orderwise Web Application** featuring Hybrid RAG product/policy consulting, multi-item order extraction, atomic stock reservation, Human-in-the-Loop (HITL) exception handling, and a continuous PII-scrubbed AI learning loop.
 
-## Key Capabilities
-- **Omnichannel Unified Inbox:** Centralize and manage customer chats from **Facebook Messenger**, **Zalo Official Account (OA)**, and an embeddable **Web Chat Widget** in a single workspace.
-- **Grounded AI Sales Assistant:** Powered by Retrieval-Augmented Generation (RAG) and deterministic Tool Calling to answer inquiries on pricing, product variants, stock availability, and store policies without hallucination.
-- **Automated Order Drafting & Validation:** Extract purchase intent and delivery details directly from chat, validate prices and stock before confirmation, and route edge-case orders to a merchant review queue.
-- **Concurrency-Safe Inventory Management:** Track *On-Hand*, *Reserved*, and *Available-to-Sell (ATS)* stock in real time with automatic stock holds and scheduled expiration to prevent overselling.
-- **Human-in-the-Loop (HITL) Handoff:** Seamlessly pause AI automation and transfer complex or out-of-policy conversations to human staff with full context summaries and operational audit logs.
+---
 
-## Tech Stack
-- **Frontend:** Next.js, TypeScript, Tailwind CSS, shadcn/ui, Socket.IO Client
-- **Backend:** Node.js, NestJS, TypeScript, RESTful API, Socket.IO
-- **Database & Vector Search:** PostgreSQL, Prisma ORM, `pgvector`
-- **Queue & Caching:** Redis, BullMQ
-- **AI & Integrations:** LLM API (Function Calling & Embeddings), Meta Messenger Platform API, Zalo OA OpenAPI, Cloudinary
-- **Tooling & Infrastructure:** pnpm workspace, Docker, GitHub Actions
+## Architecture & Monorepo Structure
 
-## Getting Started
+```text
+orderwise/
+├── apps/
+│   ├── web/                  # Next.js 16 (App Router) + Tailwind CSS + shadcn/ui + lucide-react
+│   └── api/                  # NestJS + Prisma ORM + PostgreSQL (pgvector) + BullMQ + Socket.IO
+├── packages/
+│   └── shared/               # Shared TypeScript DTOs, Enums, Zod Validation Schemas & Constants
+├── docs/                     # Complete System Architecture, Database, AI, UI/UX, API & QA Specs
+│   ├── 01-BUSINESS-CONTEXT.md
+│   ├── 02-SYSTEM-ARCHITECTURE.md
+│   ├── 03-DATABASE-DESIGN.md
+│   ├── 04-AI-ORCHESTRATION.md
+│   ├── 05-UI-UX-DESIGN-SYSTEM.md
+│   ├── 06-API-SOCKET-CONTRACT.md
+│   └── 07-QA-REGRESSION-CHECKLIST.md
+├── AGENTS.md                 # Engineering Constitution, Security & Coding Guardrails
+├── docker-compose.yml        # Local PostgreSQL 16 (pgvector) & Redis infrastructure
+├── package.json              # Root pnpm workspace scripts
+└── pnpm-workspace.yaml
+```
+
+---
+
+## Local Development Setup (Native Node.js + Docker Infrastructure)
 
 ### Prerequisites
-- Node.js (v20+) & `pnpm` (v9+)
-- Docker & Docker Compose
 
-### Local Setup
+- **Node.js** `>= 22.x` & **pnpm** `>= 9.x`
+- **Docker & Docker Compose** (used strictly for PostgreSQL 16 + `pgvector` and Redis)
+
+### Quick Start
+
 1. **Install dependencies:**
    ```bash
    pnpm install
    ```
-
-2. **Start infrastructure services (PostgreSQL with `pgvector` & Redis):**
+2. **Start PostgreSQL (`pgvector`) & Redis:**
    ```bash
-   docker-compose up -d
+   docker compose up -d
    ```
-
 3. **Configure environment variables:**
    ```bash
    cp apps/api/.env.example apps/api/.env
    cp apps/web/.env.example apps/web/.env.local
    ```
-
-4. **Run database migrations and seed data:**
+4. **Run database migrations & seed demo retail catalog:**
    ```bash
    pnpm --filter @orderwise/api prisma migrate dev
    pnpm --filter @orderwise/api prisma db seed
    ```
-
-5. **Start development servers:**
+5. **Start both Backend (`apps/api`) and Frontend (`apps/web`) in watch mode:**
    ```bash
    pnpm dev
    ```
-   - Web Application: `http://localhost:3000`
-   - API Documentation (Swagger): `http://localhost:4000/api/docs`
+
+   - **Web Dashboard:** `http://localhost:3000`
+   - **Backend REST & Socket.IO Gateway:** `http://localhost:4000/api/v1`
